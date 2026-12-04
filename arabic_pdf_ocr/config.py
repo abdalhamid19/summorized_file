@@ -34,7 +34,7 @@ TESSERACT_EXE = MINICONDA_ROOT / "Library" / "bin" / "tesseract.exe"
 TESSDATA_DIR = MINICONDA_ROOT / "Library" / "share" / "tessdata"
 
 MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY", "")
-MISTRAL_MODEL = os.environ.get("MISTRAL_OCR_MODEL", "mistral-ocr-4-0")
+MISTRAL_MODEL = os.environ.get("MISTRAL_OCR_MODEL", "mistral-ocr-4-1")
 
 
 def _parse_api_keys() -> tuple:

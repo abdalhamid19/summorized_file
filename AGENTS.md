@@ -12,7 +12,7 @@ python tests\test_quality.py                  # فحص جودة الناتج ا�
 
 ## المتطلبات
 
-- **Mistral OCR (أساسي)**: `MISTRAL_API_KEYS` (مفصولة بفواصل، تبديل تلقائي عند فشل أي مفتاح) في البيئة أو `.env`. النموذج `mistral-ocr-4-0` (لا تستخدم `mistral-ocr-latest` — مكسور).
+- **Mistral OCR (أساسي)**: `MISTRAL_API_KEYS` (مفصولة بفواصل، تبديل تلقائي عند فشل أي مفتاح) في البيئة أو `.env`. النموذج الافتراضي `mistral-ocr-4-1`؛ يلزم أن يكون الحساب مهيأ لاستخدام API.
 - Tesseract مع `ara.traineddata` (احتياطي): `conda install -c conda-forge tesseract`
 - حزم Python: `pip install -r requirements.txt`
 
@@ -26,6 +26,7 @@ python tests\test_quality.py                  # فحص جودة الناتج ا�
 
 - لا تضف تعليقات إلا بطلب صريح.
 - المسارات تُضبط عبر متغيرات البيئة: `MINICONDA_ROOT`, `OCR_WORK_ROOT`, `OCR_TEMP_ROOT`, `MISTRAL_API_KEY`, `MISTRAL_OCR_MODEL`.
+- لفحص النماذج المتاحة ثم إرسال طلب واحد لكل نموذج دون التوقف عند الخطأ: `python scripts/list_mistral_models.py` ثم `python scripts/test_mistral_models.py`.
 - إذا أضاف المستخدم تعليمات أو تفضيلات تخص مهارة موجودة، حدّث ملف `SKILL.md` الخاص بها ليعكس أحدث توجيهاته، مع الإبقاء على التعليمات السابقة غير المتعارضة، ثم راجع المهارة كاملة واستخدم مدققها إن كان متاحًا.
 
 ## تعليمات العمل والتواصل

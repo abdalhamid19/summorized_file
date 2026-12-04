@@ -4,7 +4,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arabic_pdf_ocr import postprocessing, quality, quran_db, benchmark, quran_fix, spellfix
-from arabic_pdf_ocr.ocr import score_text
+from arabic_pdf_ocr import ocr
+from arabic_pdf_ocr.ocr import score_text, text_from_tsv
 
 
 class TestPostprocessing:
@@ -72,6 +73,40 @@ class TestScoreText:
         base = score_text("نص عربي طويل للاختبار فقط")
         with_phrase = score_text("نص عربي طويل للاختبار فقط البركة")
         assert with_phrase > base
+
+
+class TestTextFromTsv:
+    def test_groups_words_in_tesseract_reading_order(self):
+        tsv = (
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+            "5\t1\t1\t1\t1\t1\t100\t10\t20\t10\t90\tقال\n"
+            "5\t1\t1\t1\t1\t2\t70\t10\t20\t10\t90\tرسول\n"
+            "5\t1\t1\t1\t2\t1\t100\t30\t20\t10\t90\tالله\n"
+            "5\t1\t1\t1\t2\t2\t70\t30\t20\t10\t90\tﷺ\n"
+            "4\t1\t1\t1\t3\t0\t0\t0\t20\t10\t-1\t\n"
+        )
+
+        assert text_from_tsv(tsv) == "قال رسول\nالله ﷺ"
+
+    def test_run_tesseract_uses_current_tsv_not_stale_text(self, tmp_path, monkeypatch):
+        output_base = tmp_path / "page_1"
+        tsv = (
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+            "5\t1\t1\t1\t1\t1\t100\t10\t20\t10\t90\tقال\n"
+            "5\t1\t1\t1\t1\t2\t70\t10\t20\t10\t90\tرسول\n"
+        )
+        output_base.with_suffix(".tsv").write_text(tsv, encoding="utf-8")
+        output_base.with_suffix(".txt").write_text("نص قديم", encoding="utf-8")
+        monkeypatch.setattr(
+            ocr.subprocess,
+            "run",
+            lambda *args, **kwargs: type("Result", (), {"returncode": 0})(),
+        )
+
+        text, returned_tsv = ocr.run_tesseract(tmp_path / "page.png", output_base, 3)
+
+        assert text == "قال رسول"
+        assert returned_tsv == tsv
 
 
 class TestQualityVerify:

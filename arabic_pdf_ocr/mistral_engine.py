@@ -7,7 +7,7 @@ from pathlib import Path
 from .ocr import OcrCandidate
 
 MISTRAL_API_URL = "https://api.mistral.ai/v1/ocr"
-DEFAULT_MODEL = "mistral-ocr-4-0"
+DEFAULT_MODEL = "mistral-ocr-4-1"
 TIMEOUT_SECONDS = 120
 
 RETRYABLE_STATUS = {401, 403, 408, 409, 429, 500, 502, 503, 504}

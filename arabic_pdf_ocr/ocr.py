@@ -72,9 +72,8 @@ def run_tesseract(image_path: Path, output_base: Path, page_segmentation_mode: i
     )
     if result.returncode != 0:
         return "", ""
-    text = _read_sidecar(output_base, ".txt")
     tsv = _read_sidecar(output_base, ".tsv")
-    return text, tsv
+    return text_from_tsv(tsv), tsv
 
 
 def _read_sidecar(output_base: Path, suffix: str) -> str:
@@ -84,11 +83,24 @@ def _read_sidecar(output_base: Path, suffix: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def text_from_tsv(tsv_text: str) -> str:
+    lines = {}
+    for row in csv.DictReader(tsv_text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE):
+        if row.get("level") != "5":
+            continue
+        word = (row.get("text") or "").strip()
+        if not word:
+            continue
+        key = (row.get("page_num"), row.get("block_num"), row.get("par_num"), row.get("line_num"))
+        lines.setdefault(key, []).append(word)
+    return "\n".join(" ".join(words) for words in lines.values())
+
+
 def parse_tsv_confidences(tsv_text: str) -> tuple[WordConfidence, ...]:
     if not tsv_text.strip():
         return ()
     words = []
-    reader = csv.DictReader(tsv_text.splitlines(), delimiter="\t")
+    reader = csv.DictReader(tsv_text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE)
     for row in reader:
         word = (row.get("text") or "").strip()
         if not word:
