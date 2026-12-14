@@ -1,0 +1,12 @@
+/* Applies only to notes tagged with cssclasses: zad-arabic-note-rtl. */
+.markdown-preview-view.zad-arabic-note-rtl,
+.markdown-preview-view.zad-arabic-note-rtl :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li, mark),
+.markdown-source-view.zad-arabic-note-rtl .cm-content,
+.markdown-source-view.zad-arabic-note-rtl .cm-line {
+  direction: rtl;
+  text-align: right;
+}
+.markdown-preview-view.zad-arabic-note-rtl :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

@@ -1,5 +1,8 @@
 {
   "theme": "obsidian",
   "accentColor": "#5ce3f5",
-  "showRibbon": true
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "zad-arabic-note-rtl"
+  ]
 }
