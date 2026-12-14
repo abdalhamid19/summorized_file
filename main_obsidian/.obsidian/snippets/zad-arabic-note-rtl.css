@@ -10,3 +10,8 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+.markdown-preview-view.quran-readable,
+.markdown-source-view.quran-readable .cm-content {
+  font-family: "Noto Naskh Arabic", serif;
+}
