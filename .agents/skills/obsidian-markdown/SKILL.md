@@ -20,6 +20,10 @@ Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark an
 
 When editing an existing note, preserve every standalone `؟؟؟؟` line exactly as written and in its existing position. Do not remove, replace, normalize, or move such a line unless the user explicitly asks for that change. Keep edits limited to the requested content, then search the affected note for `؟؟؟؟` before and after editing to confirm each placeholder remains. See [EXAMPLES.md](EXAMPLES.md) for concrete examples from this vault.
 
+## Dark-Mode-Readable Highlights (Mandatory in This Vault)
+
+For requested highlights in this vault, use `<mark style="background-color: #d9fdd3; color: #173b20;">…</mark>` so the pale-green background remains readable with dark text in dark mode. Wrap only the requested ayah text; keep the Quranic brackets and its surah-and-ayah citation outside the mark. Preserve the source wording and diacritics. See [EXAMPLES.md](EXAMPLES.md) for a real note example.
+
 > When choosing between wikilinks and Markdown links: use `[[wikilinks]]` for notes within the vault (Obsidian tracks renames automatically) and `[text](url)` for external URLs only.
 
 ## Internal Links (Wikilinks)
